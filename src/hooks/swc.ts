@@ -1,7 +1,9 @@
 import logger from "../utils/logger";
-import initSync,{ transformSync,parseSync} from "@swc/wasm-web";
-import type { Options} from "@swc/wasm-web";
-import wasmUrl from '@swc/wasm-web/wasm_bg.wasm?url';
+// 默认导出的 init 为异步编译（WebAssembly.compile），不受主线程同步编译 8MB 限制；
+// initSync 在主线程同步实例化，wasm 体积超过 8MB 时浏览器直接抛 RangeError
+import swcWasmInit, { transformSync, parseSync } from "@swc/wasm-web";
+import type { Options } from "@swc/wasm-web";
+import wasmUrl from "@swc/wasm-web/wasm_bg.wasm?url&no-inline";
 const SWC_COMPILER_CONFIG: Options = {
   jsc: {
     parser: {
@@ -103,7 +105,8 @@ export interface OutputCode {
 export async function initSwcModule() {
   if (!initPromise) {
     initPromise = (async () => {
-      swcInstance = initSync(wasmUrl)
+      const wasmBytes = await (await fetch(wasmUrl)).arrayBuffer()
+      swcInstance = await swcWasmInit({ module_or_path: wasmBytes })
     })();
   }
   await initPromise;

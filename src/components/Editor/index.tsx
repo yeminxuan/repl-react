@@ -8,7 +8,7 @@ import CodeMirror from "./CodeMirror"
 const EditorContainer = () => {
   const editorTabs = [
     { label: "Root.jsx", value: "root" },
-    // { label: "index.css", value: "css" },
+    { label: "index.css", value: "css" },
     { label: "ImportMap", value: "importMap" },
   ]
 

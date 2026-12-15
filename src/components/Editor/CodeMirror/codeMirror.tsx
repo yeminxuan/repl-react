@@ -7,7 +7,7 @@ import React,{ type FC, useEffect, useLayoutEffect, useRef } from "react"
 import { replJSXCompletion } from "./autocompletion"
 import { vitesse } from "./theme"
 
-import "./styles.css"
+
 
 export interface Props {
   code: string
